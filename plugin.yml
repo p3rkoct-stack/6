@@ -1,0 +1,12 @@
+name: GreekGods
+version: 1.0.0
+main: dev.greekgods.GreekGodsPlugin
+api-version: '1.21.11'
+commands:
+  gg:
+    description: Greek Gods boss commands
+    usage: /gg <spawn god|domain god|cast ability|icons|stats|relic god|stop>
+    permission: greekgods.admin
+permissions:
+  greekgods.admin:
+    default: op
