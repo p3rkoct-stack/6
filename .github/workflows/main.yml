@@ -9,24 +9,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Unpack and build
+      - name: Arrange files and build
         run: |
-          echo "Files in this repository:"
-          find . -type f -not -path './.git/*'
-          mkdir project
-          find . -iname '*.zip' -not -path './project/*' -exec unzip -oq {} -d project \;
-          pom=$(find project -name pom.xml | head -n 1)
-          if [ -z "$pom" ]; then
-            echo "ERROR: no source zip with a pom.xml was found. Upload GreekGods-plugin-source.zip."
-            exit 1
-          fi
-          cd "$(dirname "$pom")"
+          mkdir -p src/main/java/dev/greekgods src/main/resources
+          for f in God Ability Boss Abilities Arena Items Stats Relics GreekGodsPlugin; do
+            cp "$f.java" src/main/java/dev/greekgods/
+          done
+          cp plugin.yml src/main/resources/
           mvn -B package
-          unzip -l target/*.jar | grep plugin.yml
-          unzip -l target/*.jar | grep GreekGodsPlugin.class
-          mkdir "$GITHUB_WORKSPACE/out"
-          cp target/*.jar "$GITHUB_WORKSPACE/out/"
+          unzip -l target/GreekGods-1.0.0.jar | grep plugin.yml
+          unzip -l target/GreekGods-1.0.0.jar | grep GreekGodsPlugin.class
       - uses: actions/upload-artifact@v4
         with:
           name: GreekGods
-          path: out/*.jar
+          path: target/GreekGods-1.0.0.jar
